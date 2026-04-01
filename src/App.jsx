@@ -2,32 +2,22 @@ import { useState } from 'react';
 import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import CategoriesSection from './components/CategoriesSection';
-import FeaturedProducts from './components/FeaturedProducts';
-import MarbleTilesShowcase from './components/MarbleTilesShowcase';
-import InspirationGallery from './components/InspirationGallery';
-import Footer from './components/Footer';
+import TileCustomizerDashboard from './components/TileCustomizerDashboard';
 import ShopPage from './pages/ShopPage';
 import OrdersPage from './pages/OrdersPage';
 import PaymentPage from './pages/PaymentPage';
-import TileCustomizerDashboard from './components/TileCustomizerDashboard';
+
 function HomePage({ onTabChange }) {
   return (
     <>
       <HeroSection onTabChange={onTabChange} />
-      <CategoriesSection onTabChange={onTabChange} />
-      <FeaturedProducts onTabChange={onTabChange} />
-      <MarbleTilesShowcase onTabChange={onTabChange} />
-      <InspirationGallery onTabChange={onTabChange} />
-      <Footer onTabChange={onTabChange} />
+      <TileCustomizerDashboard />
     </>
   );
 }
 
-
 export default function App() {
-  const [currentTab, setCurrentTab] = useState('customizer');
-  const [darkMode, setDarkMode] = useState(false);
+  const [currentTab, setCurrentTab] = useState('home');
 
   const handleTabChange = (tab) => {
     setCurrentTab(tab);
@@ -36,12 +26,10 @@ export default function App() {
 
   return (
     <CartProvider>
-      <div className={`${darkMode ? 'dark' : ''} min-h-screen bg-white`}>
+      <div className="min-h-screen bg-white">
         <Navbar
           currentTab={currentTab}
           onTabChange={handleTabChange}
-          darkMode={darkMode}
-          onToggleDark={() => setDarkMode(d => !d)}
         />
 
         {currentTab === 'customizer' && <TileCustomizerDashboard />}

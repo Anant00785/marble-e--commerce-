@@ -1,86 +1,82 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
-import heroImg from '../assets/hero_living_room.png';
+import { ArrowRight, Sparkles, Wand2 } from 'lucide-react';
 
 export default function HeroSection({ onTabChange }) {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-white">
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-white">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-[0.03]"
-        style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #1A1916 1px, transparent 0)', backgroundSize: '40px 40px' }}
+        style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #1e3a8a 1px, transparent 0)', backgroundSize: '40px 40px' }}
       />
 
-      {/* Gold accent bar */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-DEFAULT to-transparent" />
+      {/* Blue accent bar */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-900 to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-24 pb-16 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left content */}
           <div className="animate-fade-up">
-            <div className="inline-flex items-center gap-2 bg-stone-cream px-4 py-2 rounded-full mb-6">
-              <Sparkles size={14} className="text-gold-DEFAULT" />
-              <span className="text-xs font-medium text-stone-muted tracking-widest uppercase">Premium Home Interiors</span>
+            <div className="inline-flex items-center gap-2 bg-blue-50 px-5 py-2.5 rounded-full mb-8 shadow-sm">
+              <Sparkles size={16} className="text-blue-900" />
+              <span className="text-sm font-bold text-blue-900 tracking-widest uppercase">Style Space Customization</span>
             </div>
 
-            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-none mb-6 text-dark-DEFAULT">
-              Design Your<br />
-              <span className="text-gradient-gold italic">Dream Home</span><br />
-              <span className="text-4xl md:text-5xl lg:text-6xl font-light">With Elegance</span>
+            <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl leading-[1.1] mb-8 text-blue-900 font-bold">
+              Design Your <br />
+              <span className="text-blue-700 italic">Own Style</span>
             </h1>
 
-            <p className="text-stone-muted text-lg mb-10 max-w-md leading-relaxed">
-              Explore premium marble, handcrafted furniture and home décor. 
-              Bring your vision to life with our expert interior services.
+            <p className="text-stone-500 text-xl mb-12 max-w-lg leading-relaxed font-medium">
+              Customize and order your own unique products. From divine murals to minimalist structures, bring your unique vision to life with artisan perfection.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-6 text-lg">
               <button
                 onClick={() => onTabChange('shop')}
-                className="group flex items-center gap-3 bg-dark-DEFAULT text-white px-8 py-4 rounded-full font-medium text-sm hover:bg-dark-2 transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                className="group flex items-center gap-4 bg-blue-900 text-white px-10 py-5 rounded-2xl font-bold transition-all duration-500 hover:bg-blue-800 hover:scale-[1.05] hover:shadow-2xl shadow-blue-900/30"
               >
-                Explore Furniture
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                Explore Shop
+                <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
               </button>
               <button
                 onClick={() => onTabChange('customizer')}
-                className="group flex items-center gap-3 border-2 border-gold-DEFAULT text-gold-DEFAULT px-8 py-4 rounded-full font-medium text-sm hover:bg-gold-DEFAULT hover:text-white transition-all duration-300 hover:scale-105"
+                className="group flex items-center gap-4 border-2 border-blue-900 text-blue-900 px-10 py-5 rounded-2xl font-bold transition-all duration-500 hover:bg-blue-50 hover:scale-[1.05]"
               >
-                Customize Tiles
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                <Wand2 size={20} />
+                Start Creating
               </button>
             </div>
 
             {/* Stats */}
-            <div className="flex gap-10 mt-14 pt-10 border-t border-stone-light">
+            <div className="flex gap-12 mt-16 pt-12 border-t border-stone-100">
               {[
-                { num: '2,400+', label: 'Products' },
-                { num: '12k+', label: 'Happy Clients' },
-                { num: '4.9★', label: 'Avg Rating' },
-                { num: '340+', label: 'Contractors' },
+                { num: '500+', label: 'Templates' },
+                { num: '4.9★', label: 'Rating' },
+                { num: 'Worldwide', label: 'Shipping' },
               ].map(s => (
                 <div key={s.label}>
-                  <div className="font-serif text-2xl font-semibold text-dark-DEFAULT">{s.num}</div>
-                  <div className="text-xs text-stone-muted mt-1 tracking-wide uppercase">{s.label}</div>
+                  <div className="font-serif text-3xl font-bold text-blue-900">{s.num}</div>
+                  <div className="text-xs text-stone-400 mt-2 font-bold tracking-widest uppercase">{s.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right — hero image */}
-          <div className="relative animate-fade-in">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5]">
+          {/* Right — Hero Image */}
+          <div className="relative animate-fade-in group">
+            <div className="relative rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(30,58,138,0.25)] aspect-[4/5] border-8 border-white">
               <img
-                src={heroImg}
-                alt="Premium modern living room"
-                className="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1600607686527-6fb886090705?w=1200&q=80"
+                alt="Divine Marble Custom Design"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
               />
-              {/* Overlay gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-dark-DEFAULT/40 via-transparent to-transparent" />
+              {/* Premium Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 via-transparent to-transparent opacity-60" />
             </div>
 
-            {/* Floating badge */}
-            <div className="absolute -top-4 -right-4 bg-gold-DEFAULT text-white rounded-2xl p-4 shadow-xl animate-float">
-              <div className="text-xs font-medium opacity-80">Free Delivery</div>
-              <div className="text-lg font-serif">₹50k+</div>
+            {/* Floating Badge */}
+            <div className="absolute -top-6 -right-6 bg-white text-blue-900 rounded-[2rem] p-6 shadow-2xl animate-float border border-blue-50">
+              <div className="text-xs font-bold opacity-60 uppercase tracking-tighter mb-1">Starts at</div>
+              <div className="text-3xl font-serif font-bold">₹299</div>
             </div>
           </div>
         </div>

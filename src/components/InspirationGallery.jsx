@@ -23,7 +23,7 @@ export default function InspirationGallery({ onTabChange }) {
           </div>
           <button
             onClick={() => onTabChange('customizer')}
-            className="hidden md:block text-sm font-medium text-dark-DEFAULT border border-dark-DEFAULT px-6 py-3 rounded-full hover:bg-dark-DEFAULT hover:text-white transition-all"
+            className="hidden md:block text-sm font-medium text-dark-DEFAULT border border-dark-DEFAULT px-6 py-3 rounded-full hover:bg-stone-cream hover:text-black dark:hover:bg-dark-2 dark:hover:text-white transition-all"
           >
             Book a Designer
           </button>

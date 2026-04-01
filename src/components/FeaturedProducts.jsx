@@ -39,7 +39,7 @@ function ProductCard({ product, onAddCart, onView3D }) {
         {/* 3D View button */}
         <button
           onClick={() => onView3D(product)}
-          className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-dark-DEFAULT text-xs px-3 py-1.5 rounded-full font-medium opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-gold-DEFAULT hover:text-white flex items-center gap-1.5"
+          className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-dark-DEFAULT text-xs px-3 py-1.5 rounded-full font-medium opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-gold-DEFAULT hover:text-black dark:hover:text-white flex items-center gap-1.5"
         >
           <Eye size={12} /> 3D View
         </button>
@@ -126,7 +126,7 @@ export default function FeaturedProducts({ onTabChange }) {
           </div>
           <button
             onClick={() => onTabChange('shop')}
-            className="hidden md:flex items-center gap-2 text-sm font-medium text-dark-DEFAULT border border-dark-DEFAULT px-6 py-3 rounded-full hover:bg-dark-DEFAULT hover:text-white transition-all duration-200"
+            className="hidden md:flex items-center gap-2 text-sm font-medium text-dark-DEFAULT border border-dark-DEFAULT px-6 py-3 rounded-full hover:bg-stone-cream hover:text-black dark:hover:bg-dark-2 dark:hover:text-white transition-all duration-200"
           >
             View All
           </button>
@@ -146,7 +146,7 @@ export default function FeaturedProducts({ onTabChange }) {
         <div className="text-center mt-10 md:hidden">
           <button
             onClick={() => onTabChange('shop')}
-            className="border border-dark-DEFAULT px-8 py-3 rounded-full text-sm font-medium hover:bg-dark-DEFAULT hover:text-white transition-all"
+            className="border border-dark-DEFAULT px-8 py-3 rounded-full text-sm font-medium hover:bg-stone-cream hover:text-black dark:hover:bg-dark-2 dark:hover:text-white transition-all"
           >
             View All Products
           </button>

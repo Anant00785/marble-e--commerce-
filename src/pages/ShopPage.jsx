@@ -3,7 +3,7 @@ import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { Star, ShoppingCart, Search } from 'lucide-react';
 
-const CATS = ['All', 'Furniture', 'Marble', 'Tiles', 'Sofas', 'Chairs', 'Tables'];
+const CATS = ['All', 'Deity', 'Sacred', 'Nature', 'Templates'];
 const SHAPE_EMOJIS = { sofa: '🛋️', chair: '🪑', table: '🪵', marble: '🏛️', tiles: '⬡' };
 const GROUP_BG = { furniture: 'from-amber-50 to-orange-50', marble: 'from-gray-50 to-slate-100', tiles: 'from-stone-50 to-stone-100' };
 
@@ -83,38 +83,42 @@ export default function ShopPage() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map(p => (
-            <div key={p.id} className="group bg-white rounded-3xl border border-stone-light overflow-hidden card-hover shadow-sm">
-              <div className={`relative bg-gradient-to-br ${GROUP_BG[p.group] || 'from-stone-cream to-stone-light'} aspect-square flex items-center justify-center`}>
-                <span className="text-8xl group-hover:scale-110 transition-transform duration-500 select-none">
-                  {SHAPE_EMOJIS[p.shape] || '📦'}
-                </span>
+            <div key={p.id} className="group bg-white rounded-[2rem] border border-stone-light overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img 
+                  src={p.img} 
+                  alt={p.name} 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
                 {p.badge && (
-                  <div className={`absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide ${p.badge === 'sale' ? 'bg-red-500 text-white' : 'bg-gold-DEFAULT text-white'}`}>
+                  <div className={`absolute top-4 left-4 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest z-10 ${p.badge === 'Sale' ? 'bg-red-500 text-white' : 'bg-blue-900 text-white'}`}>
                     {p.badge}
                   </div>
                 )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
-              <div className="p-5">
-                <div className="text-xs text-stone-muted uppercase tracking-widest mb-1">{p.group}</div>
-                <h3 className="font-serif text-xl text-dark-DEFAULT mb-2">{p.name}</h3>
-                <div className="flex items-center gap-1 mb-4">
+              <div className="p-6">
+                <div className="text-xs text-blue-900 font-bold uppercase tracking-[0.2em] mb-2">{p.group}</div>
+                <h3 className="font-serif text-2xl text-blue-900 font-bold mb-3">{p.name}</h3>
+                <div className="flex items-center gap-1 mb-6">
                   {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} size={12} className={i < Math.floor(p.rating) ? 'text-gold-DEFAULT fill-gold-DEFAULT' : 'text-stone-light'} />
+                    <Star key={i} size={14} className={i < Math.floor(p.rating) ? 'text-blue-900 fill-blue-900' : 'text-stone-200'} />
                   ))}
-                  <span className="text-xs text-stone-muted ml-1">({p.rev})</span>
+                  <span className="text-sm text-stone-400 ml-2 font-medium">({p.rev} reviews)</span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="font-serif text-xl font-semibold text-dark-DEFAULT">₹{p.price.toLocaleString('en-IN')}</span>
-                    {p.old && <span className="text-sm text-stone-muted line-through ml-2">₹{p.old.toLocaleString('en-IN')}</span>}
+                <div className="flex items-center justify-between mt-auto">
+                  <div className="flex flex-col">
+                    <span className="text-sm text-stone-400 line-through">₹{(p.price * 1.2).toFixed(0)}</span>
+                    <span className="font-serif text-3xl font-bold text-blue-900">₹{p.price.toLocaleString('en-IN')}</span>
                   </div>
                   <button
                     onClick={() => handleAdd(p)}
-                    className="flex items-center gap-2 bg-dark-DEFAULT text-white px-4 py-2.5 rounded-full text-sm font-medium hover:bg-gold-DEFAULT transition-all duration-200"
+                    className="flex items-center gap-3 bg-blue-900 text-white px-6 py-4 rounded-2xl text-sm font-bold hover:bg-blue-800 transition-all duration-300 shadow-lg shadow-blue-900/20 active:scale-95"
                   >
-                    <ShoppingCart size={14} /> Add
+                    <ShoppingCart size={18} />
+                    <span>Add to Cart</span>
                   </button>
                 </div>
               </div>
